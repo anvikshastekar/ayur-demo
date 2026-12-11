@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" class="prototype-inline-style-1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>AyurLearn: Garbha Sharira – Mind Map</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    window.AYUR_PAGE = { base: "../", view: "topic-1", slokaId: null };
+  </script>
+</head>
+<body>
+  <div class="app-container">
+  <!-- Full App Container -->
+  <div class="app-container">
+
+    <!-- Top Sticky Header & Navigation -->
+    <header class="prototype-inline-style-2">
+      <div class="brand" onclick="navigate(state.role === 'admin' ? 'admin-home' : 'dashboard')">
+        <div class="brand-om">ॐ</div>
+        <div class="brand-info">
+          <h1>AyurLearn</h1>
+          <small>Sanskrit Samhita Educational Platform</small>
+        </div>
+      </div>
+
+      <!-- Right-Aligned Navigation & Auth Actions -->
+      <div class="header-actions">
+        <nav class="web-nav-links prototype-inline-style-3" id="webNavLinks">
+          <div class="nav-dropdown" id="modulesDropdown">
+            <button type="button" class="web-nav-item nav-dropdown-toggle" id="navModulesBtn" aria-haspopup="true"
+              aria-expanded="false" onclick="toggleModulesDropdown(event)">
+              <span id="navModulesLabel">📚 Modules</span>
+              <span class="nav-dropdown-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" id="modulesDropdownMenu" role="menu" aria-labelledby="navModulesBtn">
+              <div class="nav-dropdown-header">Core Study Modules</div>
+              <button type="button" class="web-nav-item nav-dropdown-item" id="navLinkTopic1" role="menuitem"
+                onclick="selectModuleFromNav('topic-1')">
+                <span class="nav-dropdown-item-icon">🌿</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 1: Garbha</span>
+                  <span class="nav-dropdown-item-sub">Garbha Sharira · 5 Verses</span>
+                </span>
+              </button>
+              <button type="button" class="web-nav-item nav-dropdown-item prototype-inline-style-4" id="navLinkTopic2" role="menuitem"
+                disabled aria-disabled="true" style="opacity:0.62; cursor:not-allowed;">
+                <span class="nav-dropdown-item-icon">🦴</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 2: Asthi 🔒</span>
+                  <span class="nav-dropdown-item-sub">Coming Soon</span>
+                </span>
+              </button>
+              <button type="button" class="web-nav-item nav-dropdown-item prototype-inline-style-5" id="navLinkTopic3" role="menuitem"
+                disabled aria-disabled="true" style="opacity:0.62; cursor:not-allowed;">
+                <span class="nav-dropdown-item-icon">🎯</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 3: Marma 🔒</span>
+                  <span class="nav-dropdown-item-sub">Coming Soon</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="web-nav-item" id="navLinkDashboard" onclick="navigate('dashboard')">🏠 Dashboard</button>
+        </nav>
+        <button class="btn-nav prototype-inline-style-6" id="btnLogout" onclick="handleLogout()">Logout</button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-topic-1">
+      <div id="topic1OverviewHeader">
+        <button class="btn-back" onclick="navigate('dashboard')">← Back to Dashboard</button>
+
+        <div class="page-hero-banner">
+          <div class="prototype-inline-style-25">
+            <div>
+              <div class="prototype-inline-style-26">
+                <span class="badge badge-maroon">Prototype Demo</span>
+                <span class="badge badge-saffron">Garbha Sharira · Samhita Verses</span>
+              </div>
+              <h2 class="prototype-inline-style-27">🌿 Garbha Sharira</h2>
+              <p class="prototype-inline-style-28">
+                Study cited Garbha verses from the Samhitas with translations, vocabulary, and recitation:
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slokas List Container -->
+      <div id="topic1VerseList">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- ✏️ Student Practice Canvas – Module 1 -->
+      <div class="practice-canvas-section" id="practiceCanvas-topic-1">
+        <div class="canvas-header">
+          <div class="canvas-header-title">✏️ Student Practice Canvas</div>
+          <span class="badge badge-saffron prototype-inline-style-29">Draw · Erase · Practice Freely</span>
+        </div>
+        <div class="canvas-toolbar" id="canvasToolbar-1">
+          <span class="canvas-tool-group">
+            <button class="canvas-tool-btn active" id="canvasPen-1" onclick="setCanvasTool('1','pen')">🖊️ Pen</button>
+            <button class="canvas-tool-btn" id="canvasEraser-1" onclick="setCanvasTool('1','eraser')" title="Eraser"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 6.3L8.5 3l5 5-3.3 3.3z" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M8.5 3l5 5-5 5H6.5l-4-4 6-6z"/><path d="M5.2 6.3l5 5"/><path d="M7.5 13H14"/></svg> Eraser</button>
+            <button class="canvas-tool-btn" id="canvasText-1" onclick="setCanvasTool('1','text')" title="Type Text"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4V2.8h10V4M8 2.8v10.4M5.8 13.2h4.4"/></svg> Text</button>
+            <button class="canvas-tool-btn" id="canvasSelect-1" onclick="setCanvasTool('1','select')" title="Select &amp; Move"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2l4.5 11.5 1.8-4.2 4.2-1.8L3 2z"/></svg> Select</button>
+            <button class="canvas-tool-btn" id="canvasCopy-1" onclick="copyCanvasSelection('1')" title="Copy (Ctrl+C)" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.2"/><path d="M10.5 5.5V3.2A1.2 1.2 0 0 0 9.3 2H3.7A1.2 1.2 0 0 0 2.5 3.2v6.6A1.2 1.2 0 0 0 3.7 11H5.5"/></svg> Copy</button>
+            <button class="canvas-tool-btn" id="canvasPaste-1" onclick="pasteCanvasClipboard('1')" title="Paste (Ctrl+V)" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="3.5" width="10" height="10.5" rx="1.2"/><path d="M6 3.5V2.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1"/></svg> Paste</button>
+            <button class="canvas-tool-btn delete-btn" id="canvasDelete-1" onclick="deleteCanvasSelection('1')" title="Delete Selected" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M6 4.5V3h4v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg> Delete</button>
+            <button class="canvas-tool-btn" id="canvasUndo-1" onclick="undoCanvas('1')" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5H10a3.5 3.5 0 1 1 0 7H7"/><path d="M6.5 4L4 6.5 6.5 9"/></svg> Undo</button>
+            <button class="canvas-tool-btn" id="canvasRedo-1" onclick="redoCanvas('1')" title="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 6.5H6a3.5 3.5 0 1 0 0 7h3"/><path d="M9.5 4L12 6.5 9.5 9"/></svg> Redo</button>
+            <button class="canvas-tool-btn clear-btn" onclick="clearCanvas('1')">🗑️ Clear</button>
+            <button class="canvas-tool-btn download-btn" onclick="downloadCanvas('1')">⬇️ Save</button>
+          </span>
+          <span class="canvas-toolbar-sep"></span>
+          <span class="canvas-tool-group">
+            <span class="canvas-color-swatch active prototype-inline-style-30" data-color="#1b3a2b" onclick="setCanvasColor('1','#1b3a2b',this)"></span>
+            <span class="canvas-color-swatch prototype-inline-style-31" data-color="#991b1b" onclick="setCanvasColor('1','#991b1b',this)"></span>
+            <span class="canvas-color-swatch prototype-inline-style-32" data-color="#1d4ed8" onclick="setCanvasColor('1','#1d4ed8',this)"></span>
+            <span class="canvas-color-swatch prototype-inline-style-33" data-color="#b45309" onclick="setCanvasColor('1','#b45309',this)"></span>
+            <span class="canvas-color-swatch prototype-inline-style-34" data-color="#7c3aed" onclick="setCanvasColor('1','#7c3aed',this)"></span>
+            <span class="canvas-color-swatch prototype-inline-style-35" data-color="#000000" onclick="setCanvasColor('1','#000000',this)"></span>
+          </span>
+          <span class="canvas-toolbar-sep"></span>
+          <span class="canvas-tool-group">
+            <button class="canvas-tool-btn" id="canvasLine-1" onclick="setCanvasTool('1','line')" title="Drag Line"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="14" x2="14" y2="2"/></svg> Drag Line</button>
+            <button class="canvas-tool-btn" id="canvasSquare-1" onclick="setCanvasTool('1','square')" title="Square"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="10" height="10"/></svg> Square</button>
+            <button class="canvas-tool-btn" id="canvasCircle-1" onclick="setCanvasTool('1','circle')" title="Circle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5.5"/></svg> Circle</button>
+            <button class="canvas-tool-btn" id="canvasRect-1" onclick="setCanvasTool('1','rect')" title="Rectangle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="4" width="13" height="8"/></svg> Rectangle</button>
+          </span>
+          <span class="canvas-stroke-info" id="canvasStrokes-1">0 strokes</span>
+        </div>
+        <div class="canvas-size-row">
+          <label for="canvasSize-1">Pen size</label>
+          <input type="range" id="canvasSize-1" min="1" max="40" value="4" oninput="setCanvasSize('1',this.value)">
+          <div class="canvas-size-preview prototype-inline-style-36" id="canvasSizePreview-1"></div>
+          <span id="canvasSizeVal-1" class="prototype-inline-style-37">4px</span>
+          <div class="canvas-height-controls">
+            <span>Canvas size</span>
+            <button type="button" class="canvas-tool-btn canvas-height-btn" id="canvasShrink-1" onclick="adjustCanvasHeight('1',-60)" title="Decrease canvas size">−</button>
+            <span class="canvas-height-val" id="canvasHeightVal-1">240px</span>
+            <button type="button" class="canvas-tool-btn canvas-height-btn" id="canvasExpand-1" onclick="adjustCanvasHeight('1',60)" title="Increase canvas size">+</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="drawCanvas-1" height="240"></canvas>
+        </div>
+        <div class="canvas-hint" id="canvasHint-1">Drag to draw smoothly · Pick a colour or shape · Double-click text to edit · Ctrl+Z to undo</div>
+      </div>
+    </section>
+
+    <!-- Disabled Module 2 & 3 have no internal views -->
+
+    <!-- ====================================================================
+         VIEW 10: ROLES & SYSTEM ARCHITECTURE
+         ==================================================================== -->
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="appModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card" id="modalCard">
+      <div class="prototype-inline-style-52">
+        <span class="badge badge-maroon" id="modalBadge">Detail</span>
+        <button onclick="closeModal()" class="prototype-inline-style-53"
+         >✕</button>
+      </div>
+      <h3 id="modalTitle" class="prototype-inline-style-54">Detail Title</h3>
+      <div id="modalBody" class="prototype-inline-style-55">Detail body text...
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Viewer (PC & Mobile) -->
+  <div class="img-fullscreen-overlay" id="imgFullscreenOverlay" role="dialog" aria-modal="true" aria-label="Full screen image viewer" onclick="if(event.target===this||event.target.id==='imgFsStage')closeImageFullscreen()">
+    <div class="img-fs-toolbar">
+      <div class="img-fs-title" id="imgFsTitle">Visual Summary</div>
+      <div class="img-fs-controls">
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(-0.25)" aria-label="Zoom out">−</button>
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(0)" id="imgFsZoomLabel" aria-label="Reset zoom">100%</button>
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(0.25)" aria-label="Zoom in">+</button>
+        <button type="button" class="img-fs-btn" onclick="toggleNativeImageFullscreen()" title="Toggle browser fullscreen" aria-label="Toggle browser fullscreen">⛶</button>
+        <button type="button" class="img-fs-btn close-btn" onclick="closeImageFullscreen()" aria-label="Close full screen">✕ Close</button>
+      </div>
+    </div>
+    <div class="img-fs-stage" id="imgFsStage">
+      <img id="imgFsImg" src="" alt="Full screen preview" ondblclick="adjustImageFullscreenZoom(imgFsZoom > 1.05 ? 0 : 0.75)">
+    </div>
+  </div>
+
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/mindmap.js"></script>
+  <script src="../js/recitation.js"></script>
+</body>
+</html>

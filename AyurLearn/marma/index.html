@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="prototype-inline-style-1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>AyurLearn: Marma Sharira (Coming Soon)</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    window.AYUR_PAGE = { base: "../", view: "topic-3", slokaId: null };
+  </script>
+</head>
+<body>
+  <div class="app-container">
+  <!-- Full App Container -->
+  <div class="app-container">
+
+    <!-- Top Sticky Header & Navigation -->
+    <header class="prototype-inline-style-2">
+      <div class="brand" onclick="navigate(state.role === 'admin' ? 'admin-home' : 'dashboard')">
+        <div class="brand-om">ॐ</div>
+        <div class="brand-info">
+          <h1>AyurLearn</h1>
+          <small>Sanskrit Samhita Educational Platform</small>
+        </div>
+      </div>
+
+      <!-- Right-Aligned Navigation & Auth Actions -->
+      <div class="header-actions">
+        <nav class="web-nav-links prototype-inline-style-3" id="webNavLinks">
+          <div class="nav-dropdown" id="modulesDropdown">
+            <button type="button" class="web-nav-item nav-dropdown-toggle" id="navModulesBtn" aria-haspopup="true"
+              aria-expanded="false" onclick="toggleModulesDropdown(event)">
+              <span id="navModulesLabel">📚 Modules</span>
+              <span class="nav-dropdown-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" id="modulesDropdownMenu" role="menu" aria-labelledby="navModulesBtn">
+              <div class="nav-dropdown-header">Core Study Modules</div>
+              <button type="button" class="web-nav-item nav-dropdown-item" id="navLinkTopic1" role="menuitem"
+                onclick="selectModuleFromNav('topic-1')">
+                <span class="nav-dropdown-item-icon">🌿</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 1: Garbha</span>
+                  <span class="nav-dropdown-item-sub">Garbha Sharira · 5 Verses</span>
+                </span>
+              </button>
+              <button type="button" class="web-nav-item nav-dropdown-item prototype-inline-style-4" id="navLinkTopic2" role="menuitem"
+                disabled aria-disabled="true" style="opacity:0.62; cursor:not-allowed;">
+                <span class="nav-dropdown-item-icon">🦴</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 2: Asthi 🔒</span>
+                  <span class="nav-dropdown-item-sub">Coming Soon</span>
+                </span>
+              </button>
+              <button type="button" class="web-nav-item nav-dropdown-item prototype-inline-style-5" id="navLinkTopic3" role="menuitem"
+                disabled aria-disabled="true" style="opacity:0.62; cursor:not-allowed;">
+                <span class="nav-dropdown-item-icon">🎯</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 3: Marma 🔒</span>
+                  <span class="nav-dropdown-item-sub">Coming Soon</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="web-nav-item" id="navLinkDashboard" onclick="navigate('dashboard')">🏠 Dashboard</button>
+        </nav>
+        <button class="btn-nav prototype-inline-style-6" id="btnLogout" onclick="handleLogout()">Logout</button>
+      </div>
+    </header>
+
+
+    <section class="view active">
+      <button class="btn-back" onclick="navigate('dashboard')">← Back to Dashboard</button>
+      <div class="page-hero-banner" style="text-align:center; padding:36px 24px;">
+        <div style="font-size:2.6rem; margin-bottom:10px;">🎯</div>
+        <span class="badge badge-saffron">Coming Soon · Locked</span>
+        <h2 style="margin-top:12px; color:var(--maroon);">Marma Sharira</h2>
+        <p style="margin-top:8px; color:var(--ink-secondary);">This module is currently locked in the prototype. Please return to the Dashboard to study Garbha Sharira.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="appModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card" id="modalCard">
+      <div class="prototype-inline-style-52">
+        <span class="badge badge-maroon" id="modalBadge">Detail</span>
+        <button onclick="closeModal()" class="prototype-inline-style-53"
+         >✕</button>
+      </div>
+      <h3 id="modalTitle" class="prototype-inline-style-54">Detail Title</h3>
+      <div id="modalBody" class="prototype-inline-style-55">Detail body text...
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Viewer (PC & Mobile) -->
+  <div class="img-fullscreen-overlay" id="imgFullscreenOverlay" role="dialog" aria-modal="true" aria-label="Full screen image viewer" onclick="if(event.target===this||event.target.id==='imgFsStage')closeImageFullscreen()">
+    <div class="img-fs-toolbar">
+      <div class="img-fs-title" id="imgFsTitle">Visual Summary</div>
+      <div class="img-fs-controls">
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(-0.25)" aria-label="Zoom out">−</button>
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(0)" id="imgFsZoomLabel" aria-label="Reset zoom">100%</button>
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(0.25)" aria-label="Zoom in">+</button>
+        <button type="button" class="img-fs-btn" onclick="toggleNativeImageFullscreen()" title="Toggle browser fullscreen" aria-label="Toggle browser fullscreen">⛶</button>
+        <button type="button" class="img-fs-btn close-btn" onclick="closeImageFullscreen()" aria-label="Close full screen">✕ Close</button>
+      </div>
+    </div>
+    <div class="img-fs-stage" id="imgFsStage">
+      <img id="imgFsImg" src="" alt="Full screen preview" ondblclick="adjustImageFullscreenZoom(imgFsZoom > 1.05 ? 0 : 0.75)">
+    </div>
+  </div>
+
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  
+  
+</body>
+</html>
