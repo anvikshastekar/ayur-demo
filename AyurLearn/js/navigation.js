@@ -57,8 +57,22 @@
         return;
       }
       if (route === 'topic-1') {
+        if (pageCfg.view === 'topic-1-quiz' || pageCfg.view === 'topic-1-puzzle') {
+          goBackToTopic1();
+          return;
+        }
         if (pageCfg.view === 'topic-1' && !pageCfg.slokaId) return;
         window.location.href = base + 'garbha/index.html';
+        return;
+      }
+      if (route === 'topic-1-quiz') {
+        if (pageCfg.view === 'topic-1-quiz') return;
+        window.location.href = base + 'garbha/quiz.html';
+        return;
+      }
+      if (route === 'topic-1-puzzle') {
+        if (pageCfg.view === 'topic-1-puzzle') return;
+        window.location.href = base + 'garbha/puzzle.html';
         return;
       }
       if (route && route.indexOf('topic-1/') === 0) {
@@ -71,11 +85,32 @@
       }
       if (route === 'dashboard' || route === 'roles' || route === 'admin-home' || route === 'login') {
         if (pageCfg.base !== '') {
+          if (route === 'dashboard') {
+            try {
+              var retDash = sessionStorage.getItem('ayur_return_dashboard');
+              if (retDash) {
+                window.location.href = retDash;
+                return;
+              }
+            } catch (e) {}
+          }
           window.location.href = base + 'index.html#' + route;
           return;
         }
         window.location.hash = route;
       }
+    }
+
+    function goBackToTopic1() {
+      var base = typeof getBasePath === 'function' ? getBasePath() : '../';
+      try {
+        var ret = sessionStorage.getItem('ayur_return_topic1');
+        if (ret) {
+          window.location.href = ret;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = base + 'index.html#topic-1';
     }
 
     function handleSubPageInit(pageCfg) {
@@ -96,6 +131,18 @@
         if (!pageCfg.slokaId) {
           initCanvas('1');
           syncCanvasContext('1');
+        }
+      } else if (pageCfg.view === 'topic-1-quiz' || pageCfg.view === 'topic-1-puzzle') {
+        state.currentTopicId = 'topic-1';
+        state.focusedSlokaId = null;
+        if (navEl) navEl.classList.add('active');
+        if (navModulesBtn) navModulesBtn.classList.add('active');
+        if (navModulesLabel) navModulesLabel.textContent = '🌿 Module 1: Garbha';
+        if (pageCfg.view === 'topic-1-quiz' && typeof initGarbhaQuiz === 'function') {
+          initGarbhaQuiz();
+        }
+        if (pageCfg.view === 'topic-1-puzzle' && typeof initGarbhaPuzzle === 'function') {
+          initGarbhaPuzzle();
         }
       } else if (pageCfg.view === 'topic-2') {
         if (navModulesBtn) navModulesBtn.classList.add('active');
