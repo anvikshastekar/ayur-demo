@@ -1,15 +1,4 @@
 
-    (function () {
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
-      var isReload = (nav && nav[0] && nav[0].type === 'reload') || (performance.navigation && performance.navigation.type === 1);
-      if (isReload) {
-        try { localStorage.removeItem('ayurlearn_state_v1'); sessionStorage.clear(); } catch (e) {}
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-          window.location.replace(window.location.origin + '/#login');
-        }
-      }
-    })();
-
     var AYUR_STORAGE_KEY = 'ayurlearn_state_v1';
     function getBasePath() {
       return (window.AYUR_PAGE && typeof window.AYUR_PAGE.base === 'string') ? window.AYUR_PAGE.base : '';

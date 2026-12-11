@@ -5,27 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>AyurLearn: Garbha Samhita – Verse Study Platform</title>
-  <script>
-    (function () {
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
-      var isReload = (nav && nav[0] && nav[0].type === 'reload') || (performance.navigation && performance.navigation.type === 1);
-      if (isReload) {
-        try { localStorage.removeItem('ayurlearn_state_v1'); sessionStorage.clear(); } catch (e) {}
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-          var target = window.location.origin + '/#login';
-          if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
-            window.location.replace(target);
-            return;
-          }
-          if (window.location.hash !== '#login') {
-            window.location.replace(target);
-          }
-        } else {
-          window.location.hash = 'login';
-        }
-      }
-    })();
-  </script>
   <style>
 :root {
       color-scheme: light;
@@ -523,32 +502,6 @@
       background: rgba(163, 93, 0, 0.12);
       color: #6e3d00;
       border: 1px solid rgba(163, 93, 0, 0.3);
-    }
-
-    .garbha-hero-tabs {
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .garbha-hero-tab {
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-      padding: 5px 14px;
-      font-size: 0.8rem;
-    }
-
-    .garbha-hero-tab:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(110, 21, 21, 0.16);
-    }
-
-    .garbha-hero-tab.badge-maroon:hover {
-      background: rgba(110, 21, 21, 0.18);
-    }
-
-    .garbha-hero-tab.badge-saffron:hover {
-      background: rgba(163, 93, 0, 0.22);
     }
 
     .badge-teal {
@@ -3662,9 +3615,9 @@
         <div class="page-hero-banner">
           <div class="prototype-inline-style-25">
             <div>
-              <div class="prototype-inline-style-26 garbha-hero-tabs" role="navigation" aria-label="Garbha activities">
-                <a href="AyurLearn/garbha/quiz.html" class="badge badge-maroon garbha-hero-tab" onclick="try{sessionStorage.setItem('ayur_return_topic1',window.location.href);sessionStorage.setItem('ayur_return_dashboard',window.location.href.split('#')[0]+'#dashboard');}catch(e){}">📝 Quiz</a>
-                <a href="AyurLearn/garbha/puzzle.html" class="badge badge-saffron garbha-hero-tab" onclick="try{sessionStorage.setItem('ayur_return_topic1',window.location.href);sessionStorage.setItem('ayur_return_dashboard',window.location.href.split('#')[0]+'#dashboard');}catch(e){}">🧩 Puzzle</a>
+              <div class="prototype-inline-style-26">
+                <span class="badge badge-maroon">Prototype Demo</span>
+                <span class="badge badge-saffron">Garbha Sharira · Samhita Verses</span>
               </div>
               <h2 class="prototype-inline-style-27">🌿 Garbha Sharira</h2>
               <p class="prototype-inline-style-28">
@@ -4076,32 +4029,10 @@
       });
     }
 
-    function savePersistedState() {
-      try {
-        var existing = {};
-        try { existing = JSON.parse(localStorage.getItem('ayurlearn_state_v1') || '{}') || {}; } catch (e) {}
-        existing.user = state.user;
-        existing.role = state.role || 'student';
-        localStorage.setItem('ayurlearn_state_v1', JSON.stringify(existing));
-      } catch (e) {}
-    }
-
-    function loadPersistedState() {
-      try {
-        var raw = localStorage.getItem('ayurlearn_state_v1');
-        if (!raw) return null;
-        var data = JSON.parse(raw);
-        if (data && data.user) state.user = data.user;
-        if (data && data.role) state.role = data.role;
-        return data;
-      } catch (e) { return null; }
-    }
-
     function switchDemoRole(targetRole, stayOnRolesView) {
       state.user = { id: 1, full_name: 'Demo Scholar', email: 'demo@example.com', role: targetRole };
       state.role = targetRole;
       state.demoMode = true;
-      savePersistedState();
       return loadDemoData().then(function () {
         var user = state.user;
         if (!user) return;
@@ -4259,7 +4190,6 @@
         state.role = (data.user && data.user.role) || 'student';
         state.sessionMeta = data.session_meta || null;
         state.csrfToken = data.csrf_token || state.csrfToken;
-        savePersistedState();
         return loadDemoData();
       }).then(function () {
         updateAuthUI();
@@ -4303,7 +4233,6 @@
           state.role = 'student';
           state.progress = {};
           canvasContexts = {};
-          savePersistedState();
           return refreshDemoSession('?no_auto=1').catch(function () { return null; });
         })
         .then(function () {
@@ -4319,7 +4248,6 @@
       state.user = { id: 1, full_name: 'Demo Scholar', email: 'demo@example.com', role: targetRole };
       state.role = targetRole;
       state.demoMode = true;
-      savePersistedState();
       return loadDemoData().then(function () {
         updateAuthUI();
         navigate(state.role === 'admin' ? 'admin-home' : 'dashboard');
@@ -8121,14 +8049,6 @@
       initNavbarScrollBehavior();
 
       var onLoginHash = window.location.hash === '#login';
-      if (!onLoginHash) {
-        loadPersistedState();
-        if (!state.user && window.location.hash && window.location.hash !== '#login') {
-          state.user = { id: 1, full_name: 'Demo Scholar', email: 'demo@example.com', role: 'student' };
-          state.role = 'student';
-          savePersistedState();
-        }
-      }
       refreshDemoSession(onLoginHash ? '?no_auto=1' : '').then(function (user) {
         if (user && !onLoginHash) {
           return loadDemoData().then(function () {
